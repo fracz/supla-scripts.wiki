@@ -17,7 +17,7 @@ Currently, the only way to obtain a JWT token in the GUI is to generate it for a
 
 See [the endpoint](#obtain-a-jwt-token-for-client) below.
 
-# Clients
+# Tokens
 
 ## Obtain a JWT token for client
 
@@ -32,7 +32,6 @@ This endpoint creates a client and issues a signed JWT Token that can be used to
 | Response | `{"token": "JWT_TOKEN"}` |
 | cURL request example | <code>curl https://supla.fracz.com/api/voice-commands -X POST -m 10000 --data '{"username": "john", "password": "P4SS"}'</code> |
 | example response | `{"token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"}` |
-
 
 # Scenes
 
