@@ -35,13 +35,13 @@ This endpoint creates a client and issues a signed JWT Token that can be used to
 
 # Scenes
 
-Every scene has an identifier which is an [UUIDv4](https://en.wikipedia.org/wiki/Universally_unique_identifier) and is being referred to as `SCENE_ID` in docs.
+Every scene has an identifier which is an [UUIDv4](https://en.wikipedia.org/wiki/Universally_unique_identifier) and is being referred to as `SCENE_ID` in docs. If the scene is set to be publically accessible, it is given another `SCENE_PUBLIC_ID` which is also an UUIDv4.
 
 ## Execute a scene with public URL
 
 | Attribute | Value|
 |--------|-----|
-| URL | `https://supla.fracz.com/api/scenes/pubilc/SCENE_ID` |
+| URL | `https://supla.fracz.com/api/scenes/pubilc/SCENE_PUBLIC_ID` |
 | Method | `GET` |
 | Requires `Authorization` header | no |
 | Response | `SCENE_FEEDBACK` if the scene has feedback cofigured, empty response with `204` HTTP Status otherwise |
