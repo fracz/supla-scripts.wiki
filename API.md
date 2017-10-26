@@ -30,7 +30,7 @@ This endpoint creates a client and issues a signed JWT Token that can be used to
 | Body | `{"username": "USERNAME", "password": "PASSWORD", "label": "INITIAL_LABEL"}`, the `label` is not mandatory    |
 | Requires `Authorization` header | no |
 | Response | `{"token": "JWT_TOKEN"}` |
-| cURL request example | <code>curl https://supla.fracz.com/api/voice-commands -X POST -m 10000 --data '{"username": "john", "password": "P4SS"}'</code> |
+| cURL request example | `curl https://supla.fracz.com/api/voice-commands -X POST -m 10000 --data '{"username": "john", "password": "P4SS"}'` |
 | example response | `{"token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWV9.TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ"}` |
 
 # Scenes
@@ -45,7 +45,7 @@ Every scene has an identifier which is an [UUIDv4](https://en.wikipedia.org/wiki
 | Method | `GET` |
 | Requires `Authorization` header | no |
 | Response | `SCENE_FEEDBACK` if the scene has feedback cofigured, empty response with `204` HTTP Status otherwise |
-| cURL request example | <code>curl https://supla.fracz.com/api/scenes/public/b4a6b9c3-0c33-41e4-ab89-3a4081e094ab</code> |
+| cURL request example | `curl https://supla.fracz.com/api/scenes/public/b4a6b9c3-0c33-41e4-ab89-3a4081e094ab` |
 | example response | `the bulb has been switched on` |
 
 ## Execute a scene with authorized URL
@@ -56,7 +56,7 @@ Every scene has an identifier which is an [UUIDv4](https://en.wikipedia.org/wiki
 | Method | `GET` |
 | Requires `Authorization` header | yes |
 | Response | `SCENE_FEEDBACK` if the scene has feedback cofigured, empty response with `204` HTTP Status otherwise |
-| cURL request example | <code>curl https://supla.fracz.com/api/scenes/execute/108abc97-f91e-4c04-8409-7baab8b38c79 -H "Authorization: Bearer JWT_TOKEN"</code> |
+| cURL request example | `curl https://supla.fracz.com/api/scenes/execute/108abc97-f91e-4c04-8409-7baab8b38c79 -H "Authorization: Bearer JWT_TOKEN"` |
 | example response | `the bulb has been switched on` |
 
 # Voice commands
