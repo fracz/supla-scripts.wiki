@@ -3,7 +3,7 @@
 You can authorize yourself in the API in two ways.
 
 1. [**HTTP Basic Authentication**](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) - pass username and password in the basic authorization header.
-1. [**JWT Token**](https://jwt.io) - pass an `Authorization` header with `Bearer JWT_TOKEN` content where the `JWT_TOKEN` is a [JWT token](https://jwt.io) issues by SUPLA Scripts instance.
+1. [**JWT Token**](https://jwt.io) - pass an `Authorization` header with `Bearer JWT_TOKEN` content where the `JWT_TOKEN` is a [JWT token](https://jwt.io) issued and signed by target SUPLA Scripts instance.
 
 All of the examples below that need authorization assume that you have a valid JWT Token.
 
