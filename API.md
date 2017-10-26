@@ -15,9 +15,7 @@ Currently, the only way to obtain a JWT token in the GUI is to generate it for a
 
 ### Programmatic
 
-
-
-
+See [the endpoint](#obtain-a-jwt-token-for-client) below.
 
 # Clients
 
@@ -38,9 +36,29 @@ This endpoint creates a client and issues a signed JWT Token that can be used to
 
 # Scenes
 
+Every scene has an identifier which is an [UUIDv4](https://en.wikipedia.org/wiki/Universally_unique_identifier) and is being referred to as `SCENE_ID` in docs.
+
 ## Execute a scene with public URL
 
+| Attribute | Value|
+|--------|-----|
+| URL | `https://supla.fracz.com/api/scenes/pubilc/SCENE_ID` |
+| Method | `GET` |
+| Requires `Authorization` header | no |
+| Response | `SCENE_FEEDBACK` if the scene has feedback cofigured, empty response with `204` HTTP Status otherwise |
+| cURL request example | <code>curl https://supla.fracz.com/api/scenes/public/b4a6b9c3-0c33-41e4-ab89-3a4081e094ab</code> |
+| example response | `the bulb has been switched on` |
+
 ## Execute a scene with authorized URL
+
+| Attribute | Value|
+|--------|-----|
+| URL | `https://supla.fracz.com/api/scenes/execute/SCENE_ID` |
+| Method | `GET` |
+| Requires `Authorization` header | yes |
+| Response | `SCENE_FEEDBACK` if the scene has feedback cofigured, empty response with `204` HTTP Status otherwise |
+| cURL request example | <code>curl https://supla.fracz.com/api/scenes/execute/108abc97-f91e-4c04-8409-7baab8b38c79 -H "Authorization: Bearer JWT_TOKEN"</code> |
+| example response | `the bulb has been switched on` |
 
 # Voice commands
 
