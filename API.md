@@ -6,6 +6,8 @@
 
 This endpoint executes all scenes that have at least one configured voice trigger that matches the given command. The trigger is consired matched if it is a substring of the given comomand.
 
+If multiple commands are matched and all of them provide feedback, each feedback will be concatenated with newline character in the response.
+
 | Attribute | Value|
 |--------|-----|
 | URL | https://supla.fracz.com/api/voice-commands |
