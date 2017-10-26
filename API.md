@@ -3,7 +3,7 @@
 You can authorize yourself in the API in two ways.
 
 1. [**HTTP Basic Authentication**](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) - pass username and password in the basic authorization header. This is not preferred method of authorization as it may expose you username and password if, for example, some reads your configuration files.
-1. [**JWT Token**](https://jwt.io) - pass an `Authorization` header with `Bearer JWT_TOKEN` content where the `JWT_TOKEN` is a [JWT token](https://jwt.io) issued and signed by target SUPLA Scripts instance.
+1. [**JWT Token**](https://jwt.io) - pass an `Authorization` header with `Bearer JWT_TOKEN` content where the `JWT_TOKEN` is a [JWT token](https://jwt.io) issued and signed by target SUPLA Scripts instance. THis is the preferred method of authorization.
 
 All of the examples below that need authorization assume that you have a valid JWT Token.
 
@@ -25,7 +25,7 @@ This endpoint creates a client and issues a signed JWT Token that can be used to
 
 | Attribute | Value|
 |--------|-----|
-| URL | https://supla.fracz.com/api/tokens/client |
+| URL | `https://supla.fracz.com/api/tokens/client` |
 | Method | `POST` |
 | Body | `{"username": "USERNAME", "password": "PASSWORD", "label": "INITIAL_LABEL"}`, the `label` is not mandatory    |
 | Requires `Authorization` header | no |
@@ -69,10 +69,10 @@ If multiple commands are matched and all of them provide feedback, each feedback
 
 | Attribute | Value|
 |--------|-----|
-| URL | https://supla.fracz.com/api/voice-commands |
+| URL | `https://supla.fracz.com/api/voice-commands` |
 | Method | `PATCH` |
 | Body | `{"command": "THE VOICE COMMAND"}`    |
 | Requires `Authorization` header | yes |
 | Response | `{"matchedActions": X, "feedback": "A FEEDBACK"}`, where `X` is the number of executed scenes |
-| cURL request example | <code>curl https://supla.fracz.com/api/voice-commands -X PATCH -m 10000 -H "Authorization: Bearer JWT_TOKEN" --data '{"command": "switch the bulb on"}'</code> |
+| cURL request example | `curl https://supla.fracz.com/api/voice-commands -X PATCH -m 10000 -H "Authorization: Bearer JWT_TOKEN" --data '{"command": "switch the bulb on"}'` |
 | example response | `{"matchedActions": 1, "feedback": "the bulb has been switched on"}` |
